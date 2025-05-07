@@ -10,11 +10,14 @@ El objetivo del proyecto es presentar un sitio web funcional para una empresa de
 - **Contacto**: Proporciona los medios de contacto (correo, teléfono, dirección) y un formulario para que los visitantes puedan enviar consultas.
 - **Pie de página**: Incluye selección de ciudad, enlaces útiles y redes sociales.
 
-## 📁 Archivos
+## 📁 Archivos y estructura
 
-- `index.html`: Archivo principal del sitio web.
-- `style.css`: Hoja de estilos CSS personalizada.
-- `imagenes/`: Carpeta con imágenes del sitio (logo, fotos institucionales, etc.).
+- `index.html`: Página principal del sitio.
+- `institucional.html`: Sección institucional con información de la empresa.
+- `css/styles.css`: Hoja de estilos CSS personalizada.
+- `imagenes/`: Carpeta que contiene:
+  - `logo.png`: Logotipo de la empresa.
+-  otras imágenes usadas en el sitio.
 
 ## 🧑‍💻 Integrantes del equipo
 
@@ -28,6 +31,5 @@ El objetivo del proyecto es presentar un sitio web funcional para una empresa de
 
 - HTML5
 - CSS3
+- Bootstrap 5
 - [Font Awesome](https://fontawesome.com/) para íconos sociales y de contacto.
-
-
