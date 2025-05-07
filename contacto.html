@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Fiestas Infantiles Mágicas - Contacto</title>
+    <!-- Vincular Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/pagina-web-idw/styles.css">
+</head>
+<body>
+    <!-- Sección de Inicio (para navegación) -->
+    <section id="inicio">
+        <header>
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="imagenes/logo.png" alt="Logo de Fiestas Infantiles Mágicas - IDW S.A." class="logo">
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="institucional.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+    </section>
+
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <p>Para más información sobre nuestros servicios, contáctanos:</p>
+        
+        <div class="contacto-info">
+            <div class="contacto-item">
+                <i class="fas fa-envelope"></i>
+                <p><a href="mailto:info@idwsa.com">info@idwsa.com</a></p>
+            </div>
+            
+            <div class="contacto-item">
+                <i class="fas fa-phone"></i>
+                <p>(345) 4123458</p>
+            </div>
+            
+            <div class="contacto-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>Av. Rivadavia 1234, Concordia E.R, Argentina</p>
+            </div>
+        </div>
+        
+        <div class="contacto-form-container">
+            <h3>Envíanos un mensaje</h3>
+            <form class="contacto-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="contacto-nombre">Nombre:</label>
+                    <input type="text" id="contacto-nombre" name="contacto-nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contacto-email">Email:</label>
+                    <input type="email" id="contacto-email" name="contacto-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contacto-asunto">Asunto:</label>
+                    <input type="text" id="contacto-asunto" name="contacto-asunto" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contacto-mensaje">Mensaje:</label>
+                    <textarea id="contacto-mensaje" name="contacto-mensaje" rows="4" required></textarea>
+                </div>
+                
+                <button type="submit" class="enviar-button">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
