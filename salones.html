@@ -150,41 +150,6 @@
     </div>
 </section>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const salonCards = document.querySelectorAll('.salon-card');
-
-        filterButtons.forEach(button => {
-            button.addEventListener('click', function () {
-                const filter = this.getAttribute('data-filter');
-
-                // Cambiar la clase activa del filtro
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                this.classList.add('active');
-
-                // Filtrar las tarjetas
-                salonCards.forEach(card => {
-                    const salonEstado = card.getAttribute('data-estado');
-                    if (filter === 'all' || salonEstado === filter) {
-                        card.closest('.col').style.display = 'block'; // Mostrar el contenedor col
-                    } else {
-                        card.closest('.col').style.display = 'none';  // Ocultar el contenedor col
-                    }
-                });
-            });
-        });
-
-        // Mensaje de confirmación al reservar
-        const reserveButtons = document.querySelectorAll('.reserve-btn');
-        reserveButtons.forEach(button => {
-            button.addEventListener('click', function () {
-                alert('¡Salón reservado con éxito! Nos pondremos en contacto contigo para más detalles.');
-            });
-        });
-    });
-</script>
-
 <footer>
     <div class="footer-container">
         <div class="footer-logo">
