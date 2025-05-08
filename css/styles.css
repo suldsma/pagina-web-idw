@@ -67,6 +67,7 @@ nav ul li a:hover {
 /* Estilo para el botón de hamburguesa */
 .navbar-toggler {
     border-color: transparent; /* Elimina el borde del botón */
+
 }
 
 /* Personalización del icono de hamburguesa */
@@ -240,11 +241,12 @@ nav ul li a:hover {
     box-shadow: 0 0 8px rgba(255, 94, 138, 0.4);
 }
 
-/* Footer */
+/*---------------------------- Footer---------------------------- */
 footer {
     background-color: #5e3760;
     color: #fff;
     padding: 20px 0;
+
 }
 
 .footer-container {
@@ -329,8 +331,9 @@ footer {
     color: #333; /* Color de los iconos */
 }
 
-.footer-copyright {
+.copyright {
     text-align: center;
+
     padding: 10px;
     font-size: 14px;
 }
