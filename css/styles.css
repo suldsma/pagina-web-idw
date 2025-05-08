@@ -9,6 +9,7 @@
     --color-danger: #ff0000;
 }
 
+/* Estilos generales */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -16,12 +17,21 @@
     font-family: 'Arial', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos del body */
 body {
     background-color: var(--color-background);
     color: var(--color-text);
     line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
+/* Enlaces globales */
 a {
     color: var(--color-primary);
     text-decoration: none;
@@ -34,14 +44,10 @@ a:hover {
     transform: scale(1.05);
 }
 
-html {
-    scroll-behavior: smooth;
-}
 a:focus, .search-button:focus {
     outline: 3px solid var(--color-success);
     outline-offset: 2px;
 }
-
 
 /* Contenedores y títulos */
 .container {
@@ -87,7 +93,13 @@ h4 {
     font-size: 20px;
 }
 
-/* Barra de navegación */
+/* Párrafos */
+p {
+    text-indent: 2em;
+    margin-bottom: 1em;
+}
+
+/* Estilos del Header */
 header {
     background-color: var(--color-primary);
     color: var(--color-white);
@@ -177,6 +189,10 @@ nav ul li a:hover {
     }
 }
 
+/* Estilos del Main */
+main {
+    flex: 1; /* Hace que el main ocupe todo el espacio disponible */
+}
 
 /* Secciones */
 section {
@@ -578,10 +594,12 @@ section:target {
     background-color: #ff2e2e;
 }
 
+/* Estilos del Footer */
 footer {
     background-color: #5e3760;
     color: #fff;
     padding: 20px 0;
+    margin-top: auto; /* Empuja el footer al fondo */
 }
 
 .footer-container {
@@ -634,7 +652,7 @@ footer {
     display: flex;
     justify-content: space-between;
     padding: 20px;
-    background-color: #f8f8f8; /* Color de fondo opcional */
+    background-color: #f8f8f8;
     margin-top: 20px;
 }
 
@@ -654,13 +672,13 @@ footer {
 }
 
 .payment-icons {
-    font-size: 24px; /* Tamaño de los iconos */
+    font-size: 24px;
     margin-bottom: 10px;
 }
 
 .payment-icons i {
-    margin-right: 10px; /* Espaciado entre iconos */
-    color: #333; /* Color de los iconos */
+    margin-right: 10px;
+    color: #333;
 }
 
 .footer-copyright {
@@ -668,7 +686,6 @@ footer {
     padding: 10px;
     font-size: 14px;
 }
-
 
 /* Animaciones */
 @keyframes fadeIn {
@@ -746,29 +763,6 @@ footer {
         display: none;
     }
 }
-.footer-payment-contact {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px;
-    background-color: #f8f8f8; /* Color de fondo opcional */
-    margin-top: 20px;
-}
-
-.footer-payment, .footer-contact {
-    flex: 1; /* Permite que ambas secciones ocupen el espacio disponible */
-    margin: 0 20px; /* Espaciado entre las secciones */
-}
-
-.footer-payment h4, .footer-contact h4 {
-    margin-bottom: 10px;
-    color: #333; /* Color del texto del encabezado */
-}
-
-.footer-payment p, .footer-contact p {
-    font-size: 14px; /* Ajusta el tamaño del texto */
-    color: #666; /* Color del texto */
-}
-
 
 @media (max-width: 480px) {
     h1 {
@@ -798,10 +792,4 @@ footer {
     .header-id, .item-id {
         display: none;
     }
-}
-
-/* Párrafos */
-p {
-    text-indent: 2em;
-    margin-bottom: 1em;
 }
