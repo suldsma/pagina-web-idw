@@ -5,204 +5,346 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Encuentra el salón perfecto para fiestas infantiles en diversas temáticas.">
     <meta name="keywords" content="salones, fiestas infantiles, temáticas, eventos, celebración">
-    <title>Acerca de IDW SA - Fiestas Infantiles Mágicas</title>
+    <title>Fiestas Infantiles Mágicas - IDW SA</title>
 
-    <link rel="stylesheet" href="css/styles.css">
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!--CSS personalizado -->
+    <link rel="stylesheet" href="css/estilos.css">
+    
+<!-- Header -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #ff5e8a; color: white; py-3;">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="imagenes/logo.png" alt="Logo de IDW SA" class="img-fluid" style="max-height: 60px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-white" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-white" href="institucional.html">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 active text-white" href="salones.html" aria-current="page">Salones de Fiesta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-white" href="servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-white" href="presupuesto.html">Presupuesto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-white" href="contacto.html">Contacto</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="nav-link btn btn-outline-primary rounded-pill px-3 text-white" href="administracion.html">
+                            <i class="fas fa-lock me-1"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script src="js/salones.js" defer></script>
-</head>
-<body>
-    <header>
-        <div class="container-fluid bg-light py-3">
-            <div class="container">
-                <nav class="navbar navbar-expand-lg navbar-light">
-                    <a class="navbar-brand" href="index.html">
-                        <img src="imagenes/logo.png" alt="Logo de IDW SA" class="img-fluid" style="max-height: 80px;">
-                    </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarNav">
-                        <ul class="navbar-nav ms-auto">
-                            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-                            <li class="nav-item"><a class="nav-link" href="institucional.html">Nosotros</a></li>
-                            <li class="nav-item"><a class="nav-link" href="salones.html">Salones de Fiesta</a></li>
-                            <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
-                            <li class="nav-item"><a class="nav-link" href="presupuesto.html">Presupuesto</a></li>
-                            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-                            <li class="nav-item"><a class="nav-link" href="administracion.html" aria-label="Administración"><i class="fas fa-lock"></i> Admin</a></li>
-                        </ul>
+    <!-- Sección principal de salones -->
+    <main>
+        <section id="salones" class="container py-5">
+            <!-- Banner superior -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="bg-light p-4 p-md-5 rounded-4 text-center">
+                        <h1 class="display-5 fw-bold mb-3">Nuestros Salones de Fiesta</h1>
+                        <p class="lead mb-4">Descubre nuestros fantásticos salones temáticos para todas las edades y gustos.</p>
+                        <div class="d-flex justify-content-center flex-wrap gap-2">
+                            <button class="btn btn-outline-primary filter-btn active px-4 py-2" data-filter="all" aria-label="Mostrar todos los salones">
+                                Todos los salones
+                            </button>
+                            <button class="btn btn-outline-primary filter-btn px-4 py-2" data-filter="disponible" aria-label="Mostrar salones disponibles">
+                                <i class="fas fa-check-circle me-1"></i> Disponibles
+                            </button>
+                            <button class="btn btn-outline-primary filter-btn px-4 py-2" data-filter="reservado" aria-label="Mostrar salones reservados">
+                                <i class="fas fa-clock me-1"></i> Reservados
+                            </button>
+                        </div>
                     </div>
-                </nav>
-            </div>
-        </div>
-    </header>
-<section id="alojamientos" class="container py-5">
-    <h2 class="text-center mb-4">Nuestros Salones de Fiesta</h2>
-    <p class="text-center mb-4">Descubre nuestros fantásticos salones temáticos para todas las edades y gustos.</p>
-
-    <div class="text-center mb-4">
-        <button class="btn btn-outline-primary filter-btn active" data-filter="all" aria-label="Mostrar todos los salones">Todos</button>
-        <button class="btn btn-outline-primary filter-btn" data-filter="disponible" aria-label="Mostrar salones disponibles">Disponibles</button>
-        <button class="btn btn-outline-primary filter-btn" data-filter="reservado" aria-label="Mostrar salones reservados">Reservados</button>
-    </div>
-
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 tarjetas-container">
-        <div class="col">
-            <div class="card h-100 salon-card" data-id="1" data-estado="disponible">
-                <img src="imagenes/img7.jpg" class="card-img-top img-fluid" alt="Salón Superhéroes - Espacio lleno de acción para los amantes de los superhéroes.">
-                <div class="card-body salon-info">
-                    <h3 class="card-title">Salón Superhéroes</h3>
-                    <p class="descripcion card-text">Un espacio lleno de acción para los amantes de los superhéroes.</p>
-                    <p class="direccion card-text"><i class="fas fa-map-marker-alt"></i> Av. Libertador 1234, E.R</p>
-                    <p class="valor card-text"><i class="fas fa-dollar-sign"></i> $100,000</p>
-                    <span class="badge bg-success estado disponible">Disponible</span>
-                    <button class="btn btn-primary mt-2 reserve-btn" aria-label="Reservar el Salón Superhéroes">
-                        <i class="fas fa-calendar-check"></i> Reservar
-                    </button>
                 </div>
             </div>
-        </div>
 
-        <div class="col">
-            <div class="card h-100 salon-card" data-id="2" data-estado="disponible">
-                <img src="imagenes/imag2.jpg" class="card-img-top img-fluid" alt="Salón Princesa - Decorado con elementos de cuentos de hadas y princesas.">
-                <div class="card-body salon-info">
-                    <h3 class="card-title">Salón Princesa</h3>
-                    <p class="descripcion card-text">Decorado con elementos de cuentos de hadas y princesas.</p>
-                    <p class="direccion card-text"><i class="fas fa-map-marker-alt"></i> Av. Rivadavia 5678, E.R</p>
-                    <p class="valor card-text"><i class="fas fa-dollar-sign"></i> $120,000</p>
-                    <span class="badge bg-success estado disponible">Disponible</span>
-                    <button class="btn btn-primary mt-2 reserve-btn" aria-label="Reservar el Salón Princesa">
-                        <i class="fas fa-calendar-check"></i> Reservar
-                    </button>
+            <!-- Contenedor de tarjetas -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 tarjetas-container">
+                <!-- Salón 1 -->
+                <div class="col">
+                    <div class="card h-100 salon-card" data-id="1" data-estado="disponible">
+                        <div class="position-relative">
+                            <img src="imagenes/img2.jpg" class="card-img-top" alt="Salón Superhéroes">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-success py-2 px-3">Disponible</span>
+                        </div>
+                        <div class="card-body salon-info">
+                            <h3 class="card-title h5 fw-bold">Salón Superhéroes</h3>
+                            <p class="descripcion card-text">Un espacio lleno de acción para los amantes de los superhéroes.</p>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <p class="direccion card-text text-muted mb-0">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Av. Libertador 1234, E.R
+                                </p>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fas fa-users me-1"></i> 30-50
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="valor card-text fw-bold fs-5 mb-0">
+                                    <i class="fas fa-dollar-sign me-1"></i>100,000
+                                </p>
+                                <button class="btn btn-sm btn-outline-primary rounded-circle" aria-label="Añadir a favoritos">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 p-3">
+                            <a href="#" class="btn btn-primary reserve-btn">
+                                <i class="fas fa-calendar-check me-2"></i>Reservar ahora
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Salón 2 -->
+                <div class="col">
+                    <div class="card h-100 salon-card" data-id="2" data-estado="reservado">
+                        <div class="position-relative">
+                            <img src="imagenes/img3.jpg" class="card-img-top" alt="Salón Party">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-danger py-2 px-3">Reservado</span>
+                        </div>
+                        <div class="card-body salon-info">
+                            <h3 class="card-title h5 fw-bold">Salón Fiesta Party</h3>
+                            <p class="descripcion card-text">Un espacio alegre para cualquier fiestas temáticas .</p>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <p class="direccion card-text text-muted mb-0">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Av. El Sol 5678, E.R
+                                </p>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fas fa-users me-1"></i> 40-60
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="valor card-text fw-bold fs-5 mb-0">
+                                    <i class="fas fa-dollar-sign me-1"></i>120,000
+                                </p>
+                                <button class="btn btn-sm btn-outline-primary rounded-circle" aria-label="Añadir a favoritos">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 p-3">
+                            <button class="btn btn-secondary reserve-btn" disabled>
+                                <i class="fas fa-clock me-2"></i>No disponible
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Salón 3 -->
+                <div class="col">
+                    <div class="card h-100 salon-card" data-id="3" data-estado="disponible">
+                        <div class="position-relative">
+                            <img src="imagenes/img4.jpg" class="card-img-top" alt="Salón Princesas">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-success py-2 px-3">Disponible</span>
+                        </div>
+                        <div class="card-body salon-info">
+                            <h3 class="card-title h5 fw-bold">Salón Princesas</h3>
+                            <p class="descripcion card-text">Un espacio mágico para vivir un cuento de hadas.</p>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <p class="direccion card-text text-muted mb-0">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Calle Fantasía 789, E.R
+                                </p>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fas fa-users me-1"></i> 25-40
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="valor card-text fw-bold fs-5 mb-0">
+                                    <i class="fas fa-dollar-sign me-1"></i>130,000
+                                </p>
+                                <button class="btn btn-sm btn-outline-primary rounded-circle" aria-label="Añadir a favoritos">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 p-3">
+                            <a href="#" class="btn btn-primary reserve-btn">
+                                <i class="fas fa-calendar-check me-2"></i>Reservar ahora
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <!-- Salón 4 -->
+                <div class="col">
+                    <div class="card h-100 salon-card" data-id="4" data-estado="disponible">
+                        <div class="position-relative">
+                            <img src="imagenes/img6.jpg" class="card-img-top" alt="Salón Aventura">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-success py-2 px-3">Disponible</span>
+                        </div>
+                        <div class="card-body salon-info">
+                            <h3 class="card-title h5 fw-bold">Salón Aventura</h3>
+                            <p class="descripcion card-text">Ideal para niños exploradores y amantes de la naturaleza.</p>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <p class="direccion card-text text-muted mb-0">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Av. Exploradores 456, E.R
+                                </p>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fas fa-users me-1"></i> 30-50
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="valor card-text fw-bold fs-5 mb-0">
+                                    <i class="fas fa-dollar-sign me-1"></i>110,000
+                                </p>
+                                <button class="btn btn-sm btn-outline-primary rounded-circle" aria-label="Añadir a favoritos">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 p-3">
+                            <a href="#" class="btn btn-primary reserve-btn">
+                                <i class="fas fa-calendar-check me-2"></i>Reservar ahora
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Salón 5 -->
+                <div class="col">
+                    <div class="card h-100 salon-card" data-id="5" data-estado="disponible">
+                        <div class="position-relative">
+                            <img src="imagenes/img5.jpg" class="card-img-top" alt="Salón Mundo Espacial">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-success py-2 px-3">Disponible</span>
+                        </div>
+                        <div class="card-body salon-info">
+                            <h3 class="card-title h5 fw-bold">Salón Mundo Espacial</h3>
+                            <p class="descripcion card-text">Una aventura galáctica para pequeños astronautas y amantes del espacio.</p>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <p class="direccion card-text text-muted mb-0">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Calle Luna 2525, E.R
+                                </p>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fas fa-users me-1"></i> 35-55
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="valor card-text fw-bold fs-5 mb-0">
+                                    <i class="fas fa-dollar-sign me-1"></i>145,000
+                                </p>
+                                <button class="btn btn-sm btn-outline-primary rounded-circle" aria-label="Añadir a favoritos">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 p-3">
+                            <a href="#" class="btn btn-primary reserve-btn">
+                                <i class="fas fa-calendar-check me-2"></i>Reservar ahora
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Salón 6 -->
+                <div class="col">
+                    <div class="card h-100 salon-card" data-id="6" data-estado="reservado">
+                        <div class="position-relative">
+                            <img src="imagenes/img7.jpg" class="card-img-top" alt="Salón Jurassic Party">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-danger py-2 px-3">Reservado</span>
+                        </div>
+                        <div class="card-body salon-info">
+                            <h3 class="card-title h5 fw-bold">Salón Jurassic Party</h3>
+                            <p class="descripcion card-text">Viaje al mundo prehistórico con dinosaurios para pequeños exploradores.</p>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <p class="direccion card-text text-muted mb-0">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Av. Prehistoria 1515, E.R
+                                </p>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fas fa-users me-1"></i> 30-45
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="valor card-text fw-bold fs-5 mb-0">
+                                    <i class="fas fa-dollar-sign me-1"></i>135,000
+                                </p>
+                                <button class="btn btn-sm btn-outline-primary rounded-circle" aria-label="Añadir a favoritos">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 p-3">
+                            <button class="btn btn-secondary reserve-btn" disabled>
+                                <i class="fas fa-clock me-2"></i>No disponible
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="col">
-            <div class="card h-100 salon-card" data-id="3" data-estado="reservado">
-                <img src="imagenes/imag5.jpg" class="card-img-top img-fluid" alt="Salón Circo - Decorado con elementos circenses y acrobacias.">
-                <div class="card-body salon-info">
-                    <h3 class="card-title">Salón Circo</h3>
-                    <p class="descripcion card-text">Decorado con elementos circenses y acrobacias.</p>
-                    <p class="direccion card-text"><i class="fas fa-map-marker-alt"></i> Av. Corrientes 9012, E.R</p>
-                    <p class="valor card-text"><i class="fas fa-dollar-sign"></i> $110,000</p>
-                    <span class="badge bg-danger estado reservado">Reservado</span>
-                    <button class="btn btn-primary mt-2 reserve-btn" aria-label="Reservar el Salón Circo" disabled>
-                        <i class="fas fa-calendar-check"></i> Reservar
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="card h-100 salon-card" data-id="4" data-estado="disponible">
-                <img src="imagenes/imag3.jpg" class="card-img-top img-fluid" alt="Salón Dinosaurio - Ambientado con criaturas prehistóricas.">
-                <div class="card-body salon-info">
-                    <h3 class="card-title">Salón Dinosaurio</h3>
-                    <p class="descripcion card-text">Ambientado con criaturas prehistóricas.</p>
-                    <p class="direccion card-text"><i class="fas fa-map-marker-alt"></i> Av. Belgrano 3456, E.R</p>
-                    <p class="valor card-text"><i class="fas fa-dollar-sign"></i> $130,000</p>
-                    <span class="badge bg-success estado disponible">Disponible</span>
-                    <button class="btn btn-primary mt-2 reserve-btn" aria-label="Reservar el Salón Dinosaurio">
-                        <i class="fas fa-calendar-check"></i> Reservar
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="card h-100 salon-card" data-id="5" data-estado="disponible">
-                <img src="imagenes/imag6.jpg" class="card-img-top img-fluid" alt="Salón Pirata - Decorado con motivos piratas y aventuras en el mar.">
-                <div class="card-body salon-info">
-                    <h3 class="card-title">Salón Pirata</h3>
-                    <p class="descripcion card-text">Decorado con motivos piratas y aventuras en el mar.</p>
-                    <p class="direccion card-text"><i class="fas fa-map-marker-alt"></i> Av. Rivadavia 7890, E.R</p>
-                    <p class="valor card-text"><i class="fas fa-dollar-sign"></i> $100,000</p>
-                    <span class="badge bg-success estado disponible">Disponible</span>
-                    <button class="btn btn-primary mt-2 reserve-btn" aria-label="Reservar el Salón Pirata">
-                        <i class="fas fa-calendar-check"></i> Reservar
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="card h-100 salon-card" data-id="6" data-estado="reservado">
-                <img src="imagenes/imag4.jpg" class="card-img-top img-fluid" alt="Salón Espacial - Decorado con elementos del espacio y galaxias.">
-                <div class="card-body salon-info">
-                    <h3 class="card-title">Salón Espacial</h3>
-                    <p class="descripcion card-text">Decorado con elementos del espacio y galaxias.</p>
-                    <p class="direccion card-text"><i class="fas fa-map-marker-alt"></i> Av. Córdoba 2345, E.R</p>
-                    <p class="valor card-text"><i class="fas fa-dollar-sign"></i> $110,000</p>
-                    <span class="badge bg-danger estado reservado">Reservado</span>
-                    <button class="btn btn-primary mt-2 reserve-btn" aria-label="Reservar el Salón Espacial" disabled>
-                        <i class="fas fa-calendar-check"></i> Reservar
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-logo">
-                <img src="imagenes/logo.png" alt="Logo de IDW SA" class="footer-logo-img">
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-3 col-md-6">
+                <img src="imagenes/logo.png" alt="Logo de Fiestas Infantiles Mágicas" class="img-fluid" style="max-height: 100px;">
+                <p class="mt-2">Hacemos realidad la fiesta de tus sueños</p>
             </div>
-
-            <div class="footer-country">
-                <label for="country-select">Selecciona tu ciudad:</label>
-                <select id="country-select">
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-3 text-decoration-underline">Ubicación</h5>
+                <label for="city-select" class="form-label">Selecciona tu ciudad:</label>
+                <select id="city-select" class="form-select">
                     <option>Concordia</option>
-                    <option>Federacion</option>
-                    <option>Chajari</option>
+                    <option>Federación</option>
+                    <option>Chajarí</option>
                     <option>Villaguay</option>
                 </select>
             </div>
-
-            <div class="footer-links">
-                <h4>Enlaces útiles</h4>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="institucional.html">Nosotros</a></li>
-                    <li><a href="salones.html">Salones de Fiesta</a></li>
-                    <li><a href="servicios.html">Servicios</a></li>
-                    <li><a href="presupuesto.html">Presupuesto</a></li>
-                    <li><a href="contacto.html">Contacto</a></li>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-3 text-decoration-underline">Enlaces útiles</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="text-white text-decoration-none">Inicio</a></li>
+                    <li><a href="institucional.html" class="text-white text-decoration-none">Nosotros</a></li>
+                    <li><a href="salones.html" class="text-white text-decoration-none">Salones de Fiesta</a></li>
+                    <li><a href="servicios.html" class="text-white text-decoration-none">Servicios</a></li>
+                    <li><a href="presupuesto.html" class="text-white text-decoration-none">Presupuesto</a></li>
+                    <li><a href="contacto.html" class="text-white text-decoration-none">Contacto</a></li>
                 </ul>
             </div>
-
-            <div class="footer-social">
-                <h4>Síguenos</h4>
-                <ul>
-                    <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
-                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-3 text-decoration-underline">Síguenos</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white text-decoration-none"><i class="fab fa-facebook-f me-2"></i> Facebook</a></li>
+                    <li><a href="#" class="text-white text-decoration-none"><i class="fab fa-instagram me-2"></i> Instagram</a></li>
                 </ul>
-            </div>
-
-            <div class="footer-payments">
-                <h4>Pagos aceptados</h4>
-                <ul class="d-flex gap-3 list-unstyled">
-                    <li><i class="fab fa-cc-visa fa-2x" title="Visa"></i></li>
-                    <li><i class="fab fa-cc-mastercard fa-2x" title="MasterCard"></i></li>
-                    <li><i class="fab fa-cc-amex fa-2x" title="American Express"></i></li>
-                </ul>
+                <h5 class="mt-4 mb-3 text-decoration-underline">Pagos aceptados</h5>
+                <div class="d-flex gap-3">
+                    <i class="fab fa-cc-visa fa-2x" title="Visa"></i>
+                    <i class="fab fa-cc-mastercard fa-2x" title="MasterCard"></i>
+                    <i class="fab fa-cc-amex fa-2x" title="American Express"></i>
+                    <i class="fab fa-cc-paypal fa-2x" title="PayPal"></i>
+                </div>
             </div>
         </div>
+    </div>
+</footer>
 
-        <hr class="linea">
-        <div class="copyright">
-            <p>© 2025 Time. Todos los derechos reservados. Términos y condiciones</p>
-        </div>
-    </footer>
+<!-- Bootstrap JS y dependencias -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
