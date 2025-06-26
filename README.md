@@ -27,17 +27,11 @@ Usuarios (admin/usuarios.html): Gestión de usuarios (CRUD), incluyendo creació
  iniciar sesión:
 
 Usuario: integrador
-Contraseña: integrador
+Contraseña: idw
 
 
 📁 Archivos y Estructura del Proyecto
 
-🧑‍💻 Integrantes del Equipo
-Julieta Muñoz
-Romina Couleri
-Edgar Herrera
-Eduardo Torres
-Susana Ledesma
 
 🌐 Tecnologías Utilizadas
 HTML5: Estructura semántica del contenido.
@@ -48,3 +42,10 @@ Local Storage: Persistencia de datos en el navegador para salones, servicios, im
 Font Awesome: Biblioteca de iconos escalables.
 Animate.css: Librería para animaciones CSS predefinidas.
 AOS (Animate On Scroll): Librería para animar elementos al hacer scroll.
+
+🧑‍💻 Integrantes del Equipo
+Julieta Muñoz
+Romina Couleri
+Edgar Herrera
+Eduardo Torres
+Susana Ledesma
