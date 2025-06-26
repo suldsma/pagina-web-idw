@@ -1,47 +1,43 @@
 // js/administracion.js
 
-// Importaciones necesarias para la funcionalidad del panel de administración
+// Importo funciones y constantes necesarias.
 import { getItems, LOCAL_STORAGE_KEYS } from './main.js';
 import { isUserLoggedIn, logout } from './login.js';
 
-// Ejecuta la lógica principal una vez que el DOM está completamente cargado
+// Cuando el DOM esté cargado, inicio la lógica.
 document.addEventListener('DOMContentLoaded', () => {
-    // Verifica si el usuario está logueado para controlar el acceso
+    // Verifico si el usuario está logueado para acceder.
     if (!isUserLoggedIn()) {
-        console.warn('Usuario no logueado. Redirigiendo a la página de inicio de sesión.');
-        window.location.href = '../login.html'; // Redirección al login
-        return; // Detiene la ejecución si no hay sesión
+        console.warn('Usuario no logueado. Redirigiendo.');
+        window.location.href = '../login.html'; // Redirijo al login.
+        return; // Salgo de la función.
     }
 
-    // Si el usuario está autenticado, carga los datos del panel
+    // Si está logueado, actualizo el dashboard.
     actualizarResumenAdministracion();
-    cargarActividadReciente(); // Carga actividad simulada
-    setupLogoutButton(); // Configura el botón de cerrar sesión
+    cargarActividadReciente(); // Cargo actividad simulada.
+    setupLogoutButton(); // Configuro el botón de cerrar sesión.
 });
 
-/**
- * Actualiza los datos numéricos en el dashboard, obteniendo información de LocalStorage.
- */
+// Actualiza los datos numéricos del dashboard.
 async function actualizarResumenAdministracion() {
-    // Obtengo los datos de salones, presupuestos y usuarios.
+    // Obtengo los datos de LocalStorage.
     const salones = getItems(LOCAL_STORAGE_KEYS.SALONES) || [];
     const presupuestos = getItems(LOCAL_STORAGE_KEYS.PRESUPUESTOS) || [];
     const users = getItems(LOCAL_STORAGE_KEYS.USERS) || [];
 
-    // Filtro para obtener solo los presupuestos pendientes.
+    // Cuento los presupuestos pendientes.
     const presupuestosPendientes = presupuestos.filter(p => p.status === 'Pendiente');
 
-    // Actualizo los elementos del DOM con los conteos.
+    // Actualizo los elementos en el HTML.
     document.getElementById('total-salones').textContent = salones.length;
     document.getElementById('presupuestos-pendientes').textContent = presupuestosPendientes.length;
     document.getElementById('total-usuarios').textContent = users.length;
 }
 
-/**
- * Simula la carga de actividad reciente para mostrar en la tabla.
- */
+// Simula y carga la actividad reciente en una tabla.
 function cargarActividadReciente() {
-    // Defino datos de ejemplo para la actividad.
+    // Datos de ejemplo para la actividad.
     const actividades = [
         { fecha: '2025-06-23', tipo: 'Presupuesto', descripcion: 'Nuevo presupuesto #1005 recibido.' },
         { fecha: '2025-06-22', tipo: 'Salón', descripcion: 'Salón "Aventura Mágica" actualizado.' },
@@ -51,17 +47,16 @@ function cargarActividadReciente() {
     ];
 
     const tbody = document.getElementById('activity-feed');
-    tbody.innerHTML = ''; // Limpio el contenido existente.
+    tbody.innerHTML = ''; // Limpio la tabla.
 
-    // Muestro las últimas 5 actividades.
-    const actividadesToShow = actividades.slice(0, 5);
+    const actividadesToShow = actividades.slice(0, 5); // Muestro las últimas 5.
 
     if (actividadesToShow.length === 0) {
         tbody.innerHTML = '<tr><td colspan="3" class="text-center">No hay actividad reciente.</td></tr>';
         return;
     }
 
-    // Creo y añado las filas a la tabla.
+    // Creo las filas de la tabla para cada actividad.
     actividadesToShow.forEach(act => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -73,15 +68,13 @@ function cargarActividadReciente() {
     });
 }
 
-/**
- * Configura el event listener para el botón de cerrar sesión.
- */
+// Configura el botón para cerrar sesión.
 function setupLogoutButton() {
     const logoutBtn = document.getElementById('logout-btn-admin');
     if (logoutBtn) {
         logoutBtn.addEventListener('click', (e) => {
-            e.preventDefault(); // Evita la acción por defecto del click
-            logout(); // Llama a la función de cierre de sesión
+            e.preventDefault(); // Evito el comportamiento por defecto.
+            logout(); // Llamo a la función de cierre de sesión.
         });
     }
 }

@@ -14,31 +14,39 @@
     <link rel="stylesheet" href="css/estilos.css" />
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
+
     <div id="alert-placeholder" class="fixed-top mt-3 text-center w-100" style="z-index: 1050;"></div>
 
     <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-light py-3">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
             <div class="container">
-                <a class="navbar-brand mx-auto" href="index.html">
-                    <img src="img/logo.png" alt="Logo Fiestas Infantiles Mágicas" height="50">
+                <a class="navbar-brand" href="index.html">
+                    <img src="img/logo.png" alt="Fiestas Infantiles Mágicas Logo" height="50"> 
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="salones.html">Salones</a></li>
-                        <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
-                        <li class="nav-item"><a class="nav-link" href="presupuesto.html">Presupuesto</a></li>
-                        <li class="nav-item"><a class="nav-link" href="institucional.html">Institucional</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-                        <li class="nav-item d-lg-none"><hr class="text-white-50"></li>
-                        <li class="nav-item d-lg-none" id="nav-login-item"><a class="btn btn-outline-light w-100" href="login.html">Login</a></li>
-                        <li class="nav-item d-none d-lg-block" id="nav-login-item-desktop"><a class="btn btn-primary" href="login.html">Acceso Clientes</a></li>
-                        <li class="nav-item d-none" id="nav-logout-item"><button class="btn btn-outline-light w-100" id="logout-button">Cerrar Sesión</button></li>
-                        <li class="nav-item d-none" id="nav-admin-link-container"><a class="btn btn-info w-100 mt-2" href="admin/administracion.html" id="nav-admin-link">Administración</a></li>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="salones.html">Salones</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="servicios.html">Servicios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="institucional.html">Nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contacto.html">Contacto</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-primary text-white ms-lg-3" href="login.html">Acceso Clientes / Admin</a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -46,222 +54,83 @@
     </header>
 
     <main class="container my-5">
-        <section class="container my-5">
-            <h2 class="text-center mb-4 fw-bold text-primary" data-aos="fade-up">Nuestros Salones Mágicos</h2>
-            <div class="row mb-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="col-md-6 offset-md-3">
-                    <div class="input-group"></div>
-                </div>
-            </div>
-            <div class="row mb-4 align-items-center">
+        <h1 class="text-center mb-4 text-primary" data-aos="fade-up">Nuestros Salones de Fiestas</h1>
+        <p class="text-center text-muted mb-5" data-aos="fade-up" data-aos-delay="100">
+            Descubre el salón perfecto para la celebración de tus sueños. Filtra por capacidad y presupuesto para encontrar la opción ideal.
+        </p>
+
+        <section class="filters-section bg-light p-4 rounded shadow-sm mb-5" data-aos="fade-up" data-aos-delay="200">
+            <h3 class="mb-3 text-secondary">Filtrar Salones</h3>
+            <div class="row g-3 align-items-end">
                 <div class="col-md-4">
-                    <label for="capacity-filter" class="form-label mb-0">Capacidad Mínima:</label>
-                    <input type="number" id="capacity-filter" class="form-control" placeholder="Ej: 50" min="0" />
+                    <label for="capacity-filter" class="form-label">Capacidad Mínima (niños)</label>
+                    <input type="number" class="form-control" id="capacity-filter" min="0" placeholder="Ej: 50">
                 </div>
                 <div class="col-md-4">
-                    <label for="price-range-filter" class="form-label mb-0">Precio Máximo:</label>
-                    <input type="number" id="price-range-filter" class="form-control" placeholder="Ej: 150000" min="0" />
+                    <label for="price-range-filter" class="form-label">Precio Máximo</label>
+                    <input type="number" class="form-control" id="price-range-filter" min="0" placeholder="Ej: 150000">
                 </div>
-                <div class="col-md-4 text-end">
-                    <button id="apply-filters" class="btn btn-outline-primary mt-3">Aplicar Filtros</button>
-                    <button id="clear-filters" class="btn btn-outline-secondary mt-3">Limpiar Filtros</button>
+                <div class="col-md-4 d-flex justify-content-md-end">
+                    <button class="btn btn-primary me-2" id="apply-filters">Aplicar Filtros</button>
+                    <button class="btn btn-outline-secondary" id="clear-filters">Limpiar Filtros</button>
                 </div>
             </div>
         </section>
 
-        <section>
+        <section class="salones-catalogo">
             <div id="salones-catalogo" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                <!-- Salón 1 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img10.jpg" class="card-img-top" alt="Salón Mágico 1" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 1</h5>
-                            <p class="card-text text-muted">Ideal para cumpleaños pequeños y reuniones familiares.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 30-80 niños</p>
-                            <p class="card-text"><strong>Precio:</strong> $80.000</p>
-                            <p class="card-text"><span class="badge bg-success">Disponible</span></p>
-                            <a href="presupuesto.html?salonId=1" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
                 </div>
-
-                <!-- Salón 2 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img2.jpg" class="card-img-top" alt="Salón Mágico 2" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 2</h5>
-                            <p class="card-text text-muted">Ambiente colorido con temática de superhéroes.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 50-120 niños</p>
-                            <p class="card-text"><span class="badge bg-warning text-dark">Reservado</span></p>
-                            <p class="card-text"><strong>Precio:</strong> $120.000</p>
-                            <a href="presupuesto.html?salonId=2" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Salón 3 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img6.jpg" class="card-img-top" alt="Salón Mágico 3" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 3</h5>
-                            <p class="card-text text-muted">Amplio espacio con juegos inflables y zona de escenario.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 80-200 niños</p>
-                            <p class="card-text"><strong>Precio:</strong> $180.000</p>
-                            <p class="card-text"><span class="badge bg-success">Disponible</span></p>
-                            <a href="presupuesto.html?salonId=3" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Salón 4 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img4.jpg" class="card-img-top" alt="Salón Mágico 4" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 4</h5>
-                            <p class="card-text text-muted">Decoración temática de princesas y luces LED.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 40-100 niños</p>
-                            <p class="card-text"><strong>Precio:</strong> $110.000</p>
-                            <p class="card-text"><span class="badge bg-warning text-dark">Reservado</span></p>
-                            <a href="presupuesto.html?salonId=4" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Salón 5 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img11.jpg" class="card-img-top" alt="Salón Mágico 5" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 5</h5>
-                            <p class="card-text text-muted">Diseño moderno, con sector de juegos tecnológicos.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 60-140 niños</p>
-                            <p class="card-text"><strong>Precio:</strong> $130.000</p>
-                            <p class="card-text"><span class="badge bg-success">Disponible</span></p>
-                            <a href="presupuesto.html?salonId=5" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Salón 6 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img12.jpg" class="card-img-top" alt="Salón Mágico 6" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 6</h5>
-                            <p class="card-text text-muted">Estilo rústico, ideal para fiestas campestres.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 45-110 niños</p>
-                            <p class="card-text"><strong>Precio:</strong> $115.000</p>
-                            <p class="card-text"><span class="badge bg-warning text-dark">Reservado</span></p>
-                            <a href="presupuesto.html?salonId=6" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Salón 7 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img13.jpg" class="card-img-top" alt="Salón Mágico 7" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 7</h5>
-                            <p class="card-text text-muted">Espacio acogedor con pista de baile y sector de merienda.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 35-90 niños</p>
-                            <p class="card-text"><strong>Precio:</strong> $95.000</p>
-                            <p class="card-text"><span class="badge bg-success">Disponible</span></p>
-                            <a href="presupuesto.html?salonId=7" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Salón 8 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img14.jpg" class="card-img-top" alt="Salón Mágico 8" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 8</h5>
-                            <p class="card-text text-muted">Gran capacidad y zona verde para juegos al aire libre.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 70-160 niños</p>
-                            <p class="card-text"><strong>Precio:</strong> $170.000</p>
-                            <p class="card-text"><span class="badge bg-warning text-dark">Reservado</span></p>
-                            <a href="presupuesto.html?salonId=8" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Salón 9 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm" data-aos="zoom-in">
-                        <img src="img/img15.jpg" class="card-img-top" alt="Salón Mágico 9" style="object-fit: cover; height: 250px;" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">Salón Mágico 9</h5>
-                            <p class="card-text text-muted">Ambiente Coloridos, perfecto para eventos destacados.</p>
-                            <p class="card-text"><strong>Capacidad:</strong> 75-180 niños</p>
-                            <p class="card-text"><strong>Precio:</strong> $160.000</p>
-                            <p class="card-text"><span class="badge bg-success">Disponible</span></p>
-                            <a href="presupuesto.html?salonId=9" class="btn btn-primary mt-auto">Solicitar Presupuesto</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="no-salones-message" class="alert alert-info text-center mt-4 d-none" role="alert">
-                No se encontraron salones que coincidan con los filtros aplicados.
+            <div id="no-salones-message" class="alert alert-info text-center mt-5 d-none" role="alert">
+                No se encontraron salones que coincidan con los criterios de búsqueda.
             </div>
         </section>
+
     </main>
-    <footer class="bg-dark text-white py-5 mt-auto">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <h5 class="mb-3 footer-title">Fiestas Infantiles Mágicas</h5>
-                <p>Tu aliado perfecto para organizar eventos inolvidables para los más pequeños.</p>
-                <img src="img/logo.png" alt="Logo Fiestas Infantiles Mágicas Footer" height="40" class="mt-2">
-            </div>
-            <div class="col-md-4 mb-4">
-                <h5 class="mb-3 footer-title">Enlaces Rápidos</h5>
-                <ul class="list-unstyled">
-                    <li><a href="index.html" class="text-white text-decoration-none">Inicio</a></li>
-                    <li><a href="salones.html" class="text-white text-decoration-none">Salones</a></li>
-                    <li><a href="servicios.html" class="text-white text-decoration-none">Servicios</a></li>
-                    <li><a href="presupuesto.html" class="text-white text-decoration-none">Presupuesto</a></li>
-                    <li><a href="institucional.html" class="text-white text-decoration-none">Institucional</a></li>
-                    <li><a href="contacto.html" class="text-white text-decoration-none">Contacto</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4 mb-4">
-                <h5 class="mb-3 footer-title">Síguenos</h5>
-                <ul class="list-unstyled">
-                    <li>
-                        <a href="#" class="text-white text-decoration-none" aria-label="Visitar Facebook de Fiestas Infantiles Mágicas">
-                            <i class="fab fa-facebook-f me-2"></i> Facebook
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="text-white text-decoration-none" aria-label="Visitar Instagram de Fiestas Infantiles Mágicas">
-                            <i class="fab fa-instagram me-2"></i> Instagram
-                        </a>
-                    </li>
-                </ul>
-                <h5 class="mt-4 mb-3 footer-title">Pagos aceptados</h5>
-                <div class="d-flex gap-3">
-                    <i class="fab fa-cc-visa fa-2x" title="Visa"></i>
-                    <i class="fab fa-cc-mastercard fa-2x" title="MasterCard"></i>
-                    <i class="fab fa-cc-amex fa-2x" title="American Express"></i>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="footer-title">Fiestas Infantiles Mágicas</h5>
+                    <p class="text-muted">Creamos momentos inolvidables para los más pequeños.</p>
                 </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="footer-title">Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Inicio</a></li>
+                        <li><a href="salones.html" class="text-white text-decoration-none">Salones</a></li>
+                        <li><a href="servicios.html" class="text-white text-decoration-none">Servicios</a></li>
+                        <li><a href="contacto.html" class="text-white text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="footer-title">Síguenos</h5>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="#" class="text-white text-decoration-none" aria-label="Visitar Facebook de Fiestas Infantiles Mágicas">
+                                <i class="fab fa-facebook-f me-2"></i> Facebook
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white text-decoration-none" aria-label="Visitar Instagram de Fiestas Infantiles Mágicas">
+                                <i class="fab fa-instagram me-2"></i> Instagram
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-4 border-top border-secondary">
+                <p class="mb-0">© 2025 Fiestas Infantiles Mágicas. Todos los derechos reservados. <a href="terminos-condiciones.html" class="text-muted text-decoration-none">Términos y condiciones</a></p>
             </div>
         </div>
-    </div>
-    <div class="container mt-4 pt-4 border-top border-secondary">
-        <p class="text-center mb-0">© 2025 Fiestas Infantiles Mágicas. Todos los derechos reservados. <a href="terminos-condiciones.html" class="text-muted text-decoration-none">Términos y condiciones</a></p>
-    </div>
-</footer>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init(); // Inicializa AOS
+    </script>
     <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/salones.js"></script>
     <script type="module" src="js/login.js"></script>
-</body>
+    <script type="module" src="js/salones.js"></script> </body>
 </html>

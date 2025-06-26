@@ -1,24 +1,15 @@
 // js/main.js
-import { initializeLocalStorage } from './initLocalStorage.js'; // Importo la inicialización de datos de prueba
+import { initializeLocalStorage } from './initLocalStorage.js'; // Para inicializar datos de prueba.
 
 /**
- * Muestro una alerta tipo Bootstrap en la pantalla.
- * @param {string} message - El mensaje a mostrar.
- * @param {string} type - El tipo de alerta ('success', 'danger', 'warning', 'info').
- * @param {number} [duration=5000] - Cuánto tiempo se muestra la alerta en milisegundos.
+ * Muestra una alerta Bootstrap en la pantalla.
  */
 export function showAlert(message, type, duration = 5000) {
     const alertPlaceholder = document.getElementById('alert-placeholder');
-    if (!alertPlaceholder) {
-        console.error('Placeholder de alerta no encontrado. Revisa tu HTML.');
-        return;
-    }
+    if (!alertPlaceholder) return; // Salgo si no hay placeholder.
 
     const validTypes = ['success', 'danger', 'warning', 'info'];
-    if (!validTypes.includes(type)) {
-        console.error(`Tipo de alerta inválido: ${type}.`);
-        return;
-    }
+    if (!validTypes.includes(type)) return; // Salgo si el tipo no es válido.
 
     const alertWrapper = document.createElement('div');
     alertWrapper.innerHTML = `
@@ -29,7 +20,7 @@ export function showAlert(message, type, duration = 5000) {
     `;
     alertPlaceholder.appendChild(alertWrapper);
 
-    // Quito la alerta automáticamente después de la duración especificada
+    // Cierro la alerta automáticamente.
     setTimeout(() => {
         const bsAlert = new bootstrap.Alert(alertWrapper.querySelector('.alert'));
         bsAlert.dispose();
@@ -38,23 +29,17 @@ export function showAlert(message, type, duration = 5000) {
 }
 
 /**
- * Obtengo el próximo ID disponible para un tipo de elemento en LocalStorage.
- * @param {string} key - La clave de LocalStorage (ej. 'salones', 'servicios').
- * @returns {number} El siguiente ID disponible.
+ * Obtiene el próximo ID disponible para una clave de LocalStorage.
  */
 export function getNextId(key) {
     const items = getItems(key);
-    if (items.length === 0) {
-        return 1;
-    }
+    if (items.length === 0) return 1;
     const maxId = Math.max(...items.map(item => item.id));
     return maxId + 1;
 }
 
 /**
- * Obtengo todos los elementos de una clave específica de LocalStorage.
- * @param {string} key - La clave de LocalStorage.
- * @returns {Array} Un array de objetos, o un array vacío si no hay datos.
+ * Obtiene todos los elementos de una clave específica de LocalStorage.
  */
 export function getItems(key) {
     const data = localStorage.getItem(key);
@@ -62,15 +47,13 @@ export function getItems(key) {
 }
 
 /**
- * Guardo un array de elementos en una clave específica de LocalStorage.
- * @param {string} key - La clave de LocalStorage.
- * @param {Array} items - El array de objetos a guardar.
+ * Guarda un array de elementos en una clave específica de LocalStorage.
  */
 export function saveItems(key, items) {
     localStorage.setItem(key, JSON.stringify(items));
 }
 
-// Defino las claves que usaré para LocalStorage en todo el proyecto
+// Defino las claves de LocalStorage que usaré.
 export const LOCAL_STORAGE_KEYS = {
     SALONES: 'salones',
     SERVICIOS: 'servicios',
@@ -80,20 +63,17 @@ export const LOCAL_STORAGE_KEYS = {
 };
 
 /**
- * Inicializo las claves de LocalStorage y el usuario administrador por defecto si no existen.
+ * Inicializa las claves de LocalStorage y un usuario administrador por defecto.
  */
 export function initializeLocalStorageKeys() {
-    console.log('Verificando y/o inicializando LocalStorage...');
-
-    // Aseguro que todas mis claves de LocalStorage estén inicializadas (vacías si no tienen datos)
+    // Aseguro que todas mis claves de LocalStorage existan.
     Object.values(LOCAL_STORAGE_KEYS).forEach(key => {
         if (localStorage.getItem(key) === null) {
             saveItems(key, []);
-            console.log(`LocalStorage key "${key}" inicializada.`);
         }
     });
 
-    // Creo el usuario administrador por defecto si no existe
+    // Creo el usuario administrador por defecto si no existe.
     const users = getItems(LOCAL_STORAGE_KEYS.USERS);
     if (users.length === 0 || !users.some(user => user.username === 'integrador')) {
         const defaultAdmin = {
@@ -102,19 +82,16 @@ export function initializeLocalStorageKeys() {
             password: 'idw',
         };
         saveItems(LOCAL_STORAGE_KEYS.USERS, [defaultAdmin]);
-        console.log('Usuario administrador por defecto "integrador" creado.');
         showAlert('Usuario administrador por defecto creado: integrador / idw', 'info', 7000);
-    } else {
-        console.log('Usuario administrador ya existe.');
     }
 }
 
-// Ejecuto la inicialización de LocalStorage y AOS cuando el DOM esté listo
+// Ejecuto la inicialización cuando el DOM esté listo.
 document.addEventListener('DOMContentLoaded', () => {
-    initializeLocalStorageKeys(); // Mi función para inicializar datos
-    initializeLocalStorage(); // Esto es para cargar los datos de prueba de initLocalStorage.js
+    initializeLocalStorageKeys(); // Inicializo claves y admin.
+    initializeLocalStorage(); // Cargo datos de prueba.
 
-    // Inicializo AOS si está disponible en la página
+    // Inicializo AOS si está disponible.
     if (typeof AOS !== 'undefined') {
         AOS.init();
     }
